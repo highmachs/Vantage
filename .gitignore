@@ -8,7 +8,6 @@
 .env
 .env.*
 !.env.example
-my learnings.md
 *.tmp.*
 __pycache__/
 *.pyc
