@@ -1,0 +1,19 @@
+[package]
+name = "vantage-witness"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+alloy-primitives.workspace = true
+alloy-rlp.workspace = true
+alloy-trie.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+vantage-control = { path = "../vantage-control" }
+vantage-engine = { path = "../vantage-engine" }
+vantage-source = { path = "../vantage-source" }
+vantage-types = { path = "../vantage-types" }
+vantage-vault = { path = "../vantage-vault" }

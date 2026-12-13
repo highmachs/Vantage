@@ -1,0 +1,16 @@
+{
+  "run_id": "01a26d98-1870-75ad-82dd-eaa8e3bcf05a",
+  "template": "research-v1",
+  "config_hash": "32162fd02f5b005ae3c564fa8196edff6a1c88601d8718fc32c8cc4c4aaf0509",
+  "ruleset_version": "ruleset-2026.12",
+  "seed": 20261212,
+  "tool_versions": {
+    "chain": "anvil_amsterdam",
+    "vantage": "0.1.0"
+  },
+  "file_hashes": {
+    "claims.json": "a02105cb32cb2dd18b6920ba1650e81e92ace1b1e0ca89ff7b525fc8186fe1eb",
+    "report.md": "65620653542cf661e28cb6d71a27d78d64862b2f6044ee57172c5b312f735369"
+  },
+  "content_hash": "b2117c3fa2a0a47693ca47894226c22b4fa36de3001c518ba5d9799c5c6a32c8"
+}

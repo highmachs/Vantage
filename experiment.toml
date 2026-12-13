@@ -1,0 +1,13 @@
+[experiment]
+name = "ordering-policy-sweep-smoke"
+window = "smoke"
+policies = ["p0_actual", "p1_fee_greedy", "p2_value_greedy", "p3_fcfs", "p4_random", "p7_sandwich_guard", "ext_small_tx_first"]
+builder_cutoff_ms = 0
+private_flow = "keep_as_bundles"
+seed = 20261212
+batch_ms = 500
+lane_pct = 0.25
+
+[experiment.bootstrap]
+resamples = 2000
+block = "day"

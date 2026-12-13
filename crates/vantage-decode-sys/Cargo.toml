@@ -1,0 +1,13 @@
+[package]
+name = "vantage-decode-sys"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+cxx.workspace = true
+
+[build-dependencies]
+cc = "1.2"
+cmake.workspace = true
+cxx-build.workspace = true

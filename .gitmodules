@@ -1,0 +1,12 @@
+[submodule "cpp/third_party/secp256k1"]
+	path = cpp/third_party/secp256k1
+	url = https://github.com/bitcoin-core/secp256k1.git
+[submodule "cpp/third_party/evmone"]
+	path = cpp/third_party/evmone
+	url = https://github.com/ipsilon/evmone.git
+[submodule "cpp/third_party/intx"]
+	path = cpp/third_party/intx
+	url = https://github.com/chfast/intx.git
+[submodule "cpp/third_party/benchmark"]
+	path = cpp/third_party/benchmark
+	url = https://github.com/google/benchmark.git

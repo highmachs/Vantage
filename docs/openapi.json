@@ -1,0 +1,606 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "vantage-api",
+    "description": "",
+    "license": {
+      "name": "Apache-2.0",
+      "identifier": "Apache-2.0"
+    },
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/blocks/{n}": {
+      "get": {
+        "tags": [],
+        "operationId": "get_block",
+        "parameters": [
+          {
+            "name": "n",
+            "in": "path",
+            "description": "Block number",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Block summary"
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/blocks/{n}/replay": {
+      "get": {
+        "tags": [],
+        "operationId": "get_block_replay",
+        "parameters": [
+          {
+            "name": "n",
+            "in": "path",
+            "description": "Block number",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Replay fidelity results"
+          }
+        }
+      }
+    },
+    "/v1/blocks/{n}/txs": {
+      "get": {
+        "tags": [],
+        "operationId": "get_block_txs",
+        "parameters": [
+          {
+            "name": "n",
+            "in": "path",
+            "description": "Block number",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Block transactions"
+          }
+        }
+      }
+    },
+    "/v1/findings": {
+      "get": {
+        "tags": [],
+        "operationId": "get_findings",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponse_FindingApiDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/healthz": {
+      "get": {
+        "tags": [],
+        "operationId": "healthz",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResp"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/metrics": {
+      "get": {
+        "tags": [],
+        "operationId": "metrics_handler",
+        "responses": {
+          "200": {
+            "description": "Prometheus metrics",
+            "content": {
+              "text/plain": {}
+            }
+          }
+        }
+      }
+    },
+    "/v1/reports/{id}": {
+      "get": {
+        "tags": [],
+        "operationId": "get_report",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Report directory ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified report manifest & claims"
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs": {
+      "get": {
+        "tags": [],
+        "operationId": "list_runs",
+        "responses": {
+          "200": {
+            "description": "Run catalog"
+          }
+        }
+      }
+    },
+    "/v1/runs/{id}": {
+      "get": {
+        "tags": [],
+        "operationId": "get_run",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Run UUID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Run details"
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{id}/progress": {
+      "get": {
+        "tags": [],
+        "operationId": "run_progress_sse",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Run UUID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server-sent stage progress events"
+          }
+        }
+      }
+    },
+    "/v1/sim": {
+      "post": {
+        "tags": [],
+        "operationId": "submit_sim",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimSubmitReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimJobStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sim/{id}": {
+      "get": {
+        "tags": [],
+        "operationId": "get_sim",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Sim job UUID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimJobStatus"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stats/censorship": {
+      "get": {
+        "tags": [],
+        "operationId": "stats_censorship",
+        "responses": {
+          "200": {
+            "description": "Censorship omission aggregates"
+          }
+        }
+      }
+    },
+    "/v1/stats/ordering": {
+      "get": {
+        "tags": [],
+        "operationId": "stats_ordering",
+        "responses": {
+          "200": {
+            "description": "Ordering aggregates"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Evidence": {
+        "type": "string",
+        "description": "Evidence classification required on every published research value (PRD §0, §3, §7).",
+        "enum": [
+          "O",
+          "D",
+          "A",
+          "I"
+        ]
+      },
+      "FindingApiDto": {
+        "type": "object",
+        "required": [
+          "finding_id",
+          "run_id",
+          "class",
+          "tier",
+          "probability",
+          "block_number",
+          "replay_proof",
+          "rule_version",
+          "evidence"
+        ],
+        "properties": {
+          "block_number": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "class": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "finding_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "probability": {
+            "type": "number",
+            "format": "float"
+          },
+          "replay_proof": {
+            "type": "boolean"
+          },
+          "rule_version": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tier": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "HealthResp": {
+        "type": "object",
+        "required": [
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "evidence": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "PagedResponse_FindingApiDto": {
+        "type": "object",
+        "required": [
+          "items",
+          "evidence"
+        ],
+        "properties": {
+          "evidence": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "finding_id",
+                "run_id",
+                "class",
+                "tier",
+                "probability",
+                "block_number",
+                "replay_proof",
+                "rule_version",
+                "evidence"
+              ],
+              "properties": {
+                "block_number": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 0
+                },
+                "class": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "evidence": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/Evidence"
+                  },
+                  "propertyNames": {
+                    "type": "string"
+                  }
+                },
+                "finding_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "probability": {
+                  "type": "number",
+                  "format": "float"
+                },
+                "replay_proof": {
+                  "type": "boolean"
+                },
+                "rule_version": {
+                  "type": "string"
+                },
+                "run_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "tier": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "description": "RFC 9457 Problem Details payload for HTTP API errors (PRD §14).",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail"
+        ],
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "SimJobStatus": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "policies",
+          "window",
+          "evidence"
+        ],
+        "properties": {
+          "evidence": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "policies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "window": {
+            "type": "string"
+          }
+        }
+      },
+      "SimSubmitReq": {
+        "type": "object",
+        "required": [
+          "policies",
+          "window"
+        ],
+        "properties": {
+          "policies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "window": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

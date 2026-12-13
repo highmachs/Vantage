@@ -1,0 +1,14 @@
+/target/
+/data/
+/exports/
+/reports/*_tmp/
+/reports/live-session/
+/cpp/build/
+/cpp/build-*/
+.env
+.env.*
+!.env.example
+my learnings.md
+*.tmp.*
+__pycache__/
+*.pyc

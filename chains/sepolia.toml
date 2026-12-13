@@ -1,0 +1,27 @@
+chain_id = 11155111
+name = "sepolia"
+block_time_secs = 12
+builder_model = "epbs"
+
+[[forks]]
+fork_id = 1
+name = "osaka"
+timestamp = 0
+tx_gas_cap = 16777216
+has_blob_fields = true
+has_bal_hash = false
+has_slot_number = false
+eth_transfer_logs = false
+state_gas_split = false
+
+[[forks]]
+fork_id = 2
+name = "amsterdam"
+timestamp = 1791244800
+tx_gas_cap = 16777216
+has_blob_fields = true
+has_bal_hash = true
+has_slot_number = true
+eth_transfer_logs = true
+state_gas_split = true
+new_account_transfer_gas = 204600

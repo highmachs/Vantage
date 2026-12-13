@@ -1,0 +1,16 @@
+{
+  "run_id": "01a26d9a-3120-76db-bdf6-9d61785a9fc5",
+  "template": "research-v1",
+  "config_hash": "e376de3b92ee4e3b19215c389a30ce67839b4e9d6c47d1ef19fcec412159673e",
+  "ruleset_version": "ruleset-2026.12",
+  "seed": 20261212,
+  "tool_versions": {
+    "chain": "ethereum",
+    "vantage": "0.1.0"
+  },
+  "file_hashes": {
+    "claims.json": "4f90256cc9c95d7ee5729ad5d479af03534bf4c01ec2f1f7dbb66e041a8f4e87",
+    "report.md": "97ef42c664c544a5c6696fe539bf5803321a584af668a08ebeee4f02a6a6ce81"
+  },
+  "content_hash": "34a3bc53ca5aa2a18be02c55377e250f13696fb46eef0b2a821641c2545949ca"
+}

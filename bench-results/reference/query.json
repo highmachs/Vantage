@@ -1,0 +1,47 @@
+{
+  "suite": "query",
+  "config_hash": "b063e981940775a3c8b3eb9328b478c5085939c2f03a1e4a9d23bbd37bae6d59",
+  "elapsed_ms": 170.8391,
+  "detail": [
+    [
+      "q1_block_count",
+      11.8905
+    ],
+    [
+      "q2_tx_count",
+      9.5994
+    ],
+    [
+      "q3_tx_by_type",
+      24.9133
+    ],
+    [
+      "q4_top_selectors",
+      11.6219
+    ],
+    [
+      "q5_gas_fullness",
+      15.6008
+    ],
+    [
+      "q6_inversion_avg",
+      20.921100000000003
+    ],
+    [
+      "q7_mev_by_class",
+      16.787
+    ],
+    [
+      "q8_replay_fidelity",
+      17.8821
+    ],
+    [
+      "q9_sim_policy_summary",
+      21.0761
+    ],
+    [
+      "q10_omission_rate",
+      20.143500000000003
+    ]
+  ]
+}

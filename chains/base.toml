@@ -1,0 +1,16 @@
+chain_id = 8453
+name = "base"
+block_time_secs = 2
+builder_model = "single_sequencer"
+
+[[forks]]
+fork_id = 1
+name = "osaka"
+timestamp = 0
+tx_gas_cap = 16777216
+has_blob_fields = true
+has_bal_hash = false
+has_slot_number = false
+eth_transfer_logs = false
+state_gas_split = false
+new_account_transfer_gas = 21000

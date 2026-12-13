@@ -1,0 +1,1 @@
+ALTER TABLE pbs_eval ADD COLUMN IF NOT EXISTS ptc_timely_votes UInt32 DEFAULT 0;

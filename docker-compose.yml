@@ -1,0 +1,40 @@
+name: vantage
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.8.62.8@sha256:a46f4e09a58c9866282219cda2db66b1483c7c4c053173b9662c030cc3458357
+    ports:
+      - "127.0.0.1:8123:8123"
+      - "127.0.0.1:9000:9000"
+    environment:
+      CLICKHOUSE_DB: vantage
+      CLICKHOUSE_USER: vantage
+      CLICKHOUSE_PASSWORD: vantage_dev_password
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    volumes:
+      - chdata:/var/lib/clickhouse
+      - ./docker/clickhouse/config.d:/etc/clickhouse-server/config.d:ro
+    mem_limit: 6g
+    cpus: 6
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "-q", "SELECT 1"]
+      interval: 5s
+      retries: 15
+  anvil:
+    profiles: ["fork"]
+    image: ghcr.io/foundry-rs/foundry:v1.10.1
+    entrypoint: ["anvil", "--host", "0.0.0.0", "--hardfork", "amsterdam", "--fork-url", "${VANTAGE_FORK_URL:-http://127.0.0.1:8545}"]
+    ports:
+      - "127.0.0.1:8545:8545"
+    mem_limit: 1g
+  prometheus:
+    profiles: ["obs"]
+    image: prom/prometheus:v3.2.1
+    ports:
+      - "127.0.0.1:9090:9090"
+    mem_limit: 512m
+volumes:
+  chdata: {}

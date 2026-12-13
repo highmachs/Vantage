@@ -1,0 +1,74 @@
+[
+  {
+    "id": "R1_inversion",
+    "topic": "R1",
+    "label": "Mean block fee inversion rate",
+    "value": "0.312826",
+    "evidence": "D",
+    "source": "vantage-order::fenwick_v1",
+    "breaking_test": "Python reference script on 100 random blocks diverges"
+  },
+  {
+    "id": "R1_bundle",
+    "topic": "R1",
+    "label": "Mean inferred bundle gas share",
+    "value": "0.157939",
+    "evidence": "I",
+    "source": "vantage-order::bundle_heuristic_v1",
+    "breaking_test": "Audit sample shows >20% misclassified zero-tip user txs"
+  },
+  {
+    "id": "R2_classifier_precision",
+    "topic": "R2",
+    "label": "Classifier precision and 95% Wilson lower bound",
+    "value": "0.4444 (CI95 [0.2456, 0.6628], Brier 0.0000, ECE 0.0000)",
+    "evidence": "I",
+    "source": "vantage-classify::pava_calibration",
+    "breaking_test": "T1 Wilson lower bound falls below 0.92 on 400-sample audit"
+  },
+  {
+    "id": "R3_user_ordering_cost",
+    "topic": "R3",
+    "label": "Findings detected and mean paired ordering cost delta",
+    "value": "18 findings, delta 0.00 wei",
+    "evidence": "D",
+    "source": "vantage-sim::solo_vs_block",
+    "breaking_test": "Replay counterfactual fails L3 state root match"
+  },
+  {
+    "id": "R4_policy_sweep",
+    "topic": "R4",
+    "label": "Simulated counterfactual policy comparisons",
+    "value": "5 policy-metric deltas evaluated",
+    "evidence": "D",
+    "source": "vantage-sim::bootstrap_holm",
+    "breaking_test": "3 seeded runs fail byte-identical output check"
+  },
+  {
+    "id": "R5_pbs_value_waiting",
+    "topic": "R5",
+    "label": "Value of waiting (-8s to 0s) and builder HHI",
+    "value": "0 wei incremental value, HHI 0.5000, 2 slots",
+    "evidence": "D",
+    "source": "vantage-pbs::eip7732_model",
+    "breaking_test": "EIP-7732 payment rule fails 4-branch truth table"
+  },
+  {
+    "id": "R6_censorship_il",
+    "topic": "R6",
+    "label": "Omission counts and IL2 FOCIL satisfaction",
+    "value": "0 unforced (0 sanctioned), IL2 sat 0.5668",
+    "evidence": "D",
+    "source": "vantage-pbs::il_sweep",
+    "breaking_test": "Mempool sighting coverage < 50% invalidates omission bound"
+  },
+  {
+    "id": "R7_glamsterdam_rules_swap",
+    "topic": "R7",
+    "label": "Osaka vs Amsterdam new-account transfer gas delta",
+    "value": "unmeasured (0 paired Osaka/Amsterdam replay blocks)",
+    "evidence": "D",
+    "source": "vantage-replay::r3_rules_swap",
+    "breaking_test": "Anvil --hardfork amsterdam transfer gas != 204600"
+  }
+]

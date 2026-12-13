@@ -1,0 +1,16 @@
+[package]
+name = "vantage-replay"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+alloy-primitives.workspace = true
+rayon.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+vantage-engine = { path = "../vantage-engine" }
+vantage-evmone-sys = { path = "../vantage-evmone-sys" }
+vantage-source = { path = "../vantage-source" }
+vantage-types = { path = "../vantage-types" }
+vantage-witness = { path = "../vantage-witness" }

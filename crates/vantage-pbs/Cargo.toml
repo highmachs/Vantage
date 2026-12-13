@@ -1,0 +1,15 @@
+[package]
+name = "vantage-pbs"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+alloy-primitives.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+vantage-engine = { path = "../vantage-engine" }
+vantage-sim = { path = "../vantage-sim" }
+vantage-types = { path = "../vantage-types" }

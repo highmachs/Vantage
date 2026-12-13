@@ -1,0 +1,5 @@
+<clickhouse>
+    <listen_host>0.0.0.0</listen_host>
+    <max_server_memory_usage>6442450944</max_server_memory_usage>
+    <max_concurrent_queries>20</max_concurrent_queries>
+</clickhouse>

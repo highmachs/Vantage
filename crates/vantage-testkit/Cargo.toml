@@ -1,0 +1,38 @@
+[package]
+name = "vantage-testkit"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+alloy.workspace = true
+alloy-primitives.workspace = true
+alloy-rlp.workspace = true
+alloy-trie.workspace = true
+axum.workspace = true
+proptest.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+serde_json.workspace = true
+tempfile = "3.19"
+tokio.workspace = true
+tower.workspace = true
+uuid.workspace = true
+vantage-api = { path = "../vantage-api" }
+vantage-classify = { path = "../vantage-classify" }
+vantage-config = { path = "../vantage-config" }
+vantage-control = { path = "../vantage-control" }
+vantage-decode = { path = "../vantage-decode" }
+vantage-engine = { path = "../vantage-engine" }
+vantage-ext-policy = { path = "../vantage-ext-policy" }
+vantage-order = { path = "../vantage-order" }
+vantage-pbs = { path = "../vantage-pbs" }
+vantage-pipeline = { path = "../vantage-pipeline" }
+vantage-replay = { path = "../vantage-replay" }
+vantage-report = { path = "../vantage-report" }
+vantage-sim = { path = "../vantage-sim" }
+vantage-source = { path = "../vantage-source" }
+vantage-store = { path = "../vantage-store" }
+vantage-types = { path = "../vantage-types" }
+vantage-vault = { path = "../vantage-vault" }
+vantage-witness = { path = "../vantage-witness" }

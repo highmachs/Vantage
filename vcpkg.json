@@ -1,0 +1,8 @@
+{
+  "name": "vantage",
+  "version": "0.1.0",
+  "builtin-baseline": "2026.11.01",
+  "dependencies": [
+    "benchmark"
+  ]
+}

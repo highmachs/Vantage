@@ -1,0 +1,11 @@
+{
+  "suite": "decode",
+  "config_hash": "60abb5324d081fb8a1d39b5189ea3711544acb357abb8573f9980e5153d43287",
+  "elapsed_ms": 666.6544,
+  "detail": {
+    "blocks_decoded": 2000,
+    "total_txs": 500,
+    "tx_per_s_with_recovery": 5157.93067947484,
+    "tx_per_s_no_recovery": 16329.303261288447
+  }
+}

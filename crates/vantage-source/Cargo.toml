@@ -1,0 +1,24 @@
+[package]
+name = "vantage-source"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+alloy.workspace = true
+alloy-primitives.workspace = true
+alloy-rlp.workspace = true
+bytes.workspace = true
+hex.workspace = true
+parquet.workspace = true
+arrow.workspace = true
+rand.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tracing.workspace = true
+vantage-config = { path = "../vantage-config" }
+vantage-types = { path = "../vantage-types" }

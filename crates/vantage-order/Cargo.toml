@@ -1,0 +1,14 @@
+[package]
+name = "vantage-order"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+alloy-primitives.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+vantage-decode = { path = "../vantage-decode" }
+vantage-types = { path = "../vantage-types" }

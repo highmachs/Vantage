@@ -1,0 +1,11 @@
+[package]
+name = "vantage-engine"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+alloy-primitives.workspace = true
+revm.workspace = true
+thiserror.workspace = true
+vantage-types = { path = "../vantage-types" }

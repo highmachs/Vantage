@@ -1,0 +1,16 @@
+{
+  "suite": "replay",
+  "config_hash": "60abb5324d081fb8a1d39b5189ea3711544acb357abb8573f9980e5153d43287",
+  "elapsed_ms": 212.2785,
+  "detail": {
+    "blocks": 20,
+    "txs_per_block": 100,
+    "revm_ok": 20,
+    "evmone_ok": 20,
+    "revm_ms": 60.5546,
+    "evmone_ms": 108.9636,
+    "revm_mgas_per_s": 698.873413415331,
+    "evmone_mgas_per_s": 386.62452415301993,
+    "evmone_vs_revm_speedup": 0.5557323730126391
+  }
+}

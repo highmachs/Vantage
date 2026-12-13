@@ -1,0 +1,14 @@
+[package]
+name = "vantage-decode"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+alloy.workspace = true
+alloy-primitives.workspace = true
+alloy-rlp.workspace = true
+alloy-trie.workspace = true
+thiserror.workspace = true
+vantage-decode-sys = { path = "../vantage-decode-sys" }
+vantage-types = { path = "../vantage-types" }

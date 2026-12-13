@@ -1,0 +1,8 @@
+{
+  "raw_bytes_per_block": 20.0,
+  "decoded_bytes_per_block": 95000.0,
+  "witness_bytes_per_block": 160000.0,
+  "trace_bytes_per_block": 0.0,
+  "index_bytes_per_block": 20000.0,
+  "blocks_per_sec": 147.88742808973808
+}

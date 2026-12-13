@@ -1,0 +1,12 @@
+{
+  "suite": "sim",
+  "config_hash": "60abb5324d081fb8a1d39b5189ea3711544acb357abb8573f9980e5153d43287",
+  "elapsed_ms": 167.9397,
+  "detail": {
+    "source": "funded_20tx_evm_workload",
+    "block_number": 1,
+    "policies_benchmarked": 11,
+    "txs_executed": 220,
+    "total_gas_used": 4620000
+  }
+}

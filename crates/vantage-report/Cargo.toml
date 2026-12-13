@@ -1,0 +1,18 @@
+[package]
+name = "vantage-report"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+vantage-classify = { path = "../vantage-classify" }
+vantage-order = { path = "../vantage-order" }
+vantage-pbs = { path = "../vantage-pbs" }
+vantage-sim = { path = "../vantage-sim" }
+vantage-types = { path = "../vantage-types" }

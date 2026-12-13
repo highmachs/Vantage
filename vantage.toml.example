@@ -1,0 +1,35 @@
+[chain]
+profile = "chains/ethereum.toml"
+scale_factor = 1
+
+[paths]
+data_dir = "./data"
+labels_file = "labels/mainnet_routers_pools_builders.json"
+
+[clickhouse]
+url = "http://127.0.0.1:8123"
+database = "vantage"
+user = "vantage"
+password = "vantage_dev_password"
+
+[limits]
+disk_quota_gib = 300
+memory_budget_gib = 8
+queue_bytes_mib = 2048
+replay_workers = 8
+store_max_write_mib_s = 80
+batch_blocks = 100
+batch_bytes_mib = 64
+retention_slack = 0.10
+
+[replay]
+max_blocks_per_run = 5000
+max_tx_per_block = 1000
+max_wall_seconds_per_block = 30
+memory_per_worker_mib = 512
+rpc_miss_budget = 50
+threads = 8
+
+[api]
+bind = "127.0.0.1:8787"
+bearer_token = "vantage-local-dev-token"

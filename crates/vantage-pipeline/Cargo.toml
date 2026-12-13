@@ -1,0 +1,24 @@
+[package]
+name = "vantage-pipeline"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+alloy-primitives.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+vantage-config = { path = "../vantage-config" }
+vantage-control = { path = "../vantage-control" }
+vantage-decode = { path = "../vantage-decode" }
+vantage-source = { path = "../vantage-source" }
+vantage-store = { path = "../vantage-store" }
+vantage-types = { path = "../vantage-types" }
+vantage-vault = { path = "../vantage-vault" }
+vantage-witness = { path = "../vantage-witness" }

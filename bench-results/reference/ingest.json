@@ -1,0 +1,9 @@
+{
+  "suite": "ingest",
+  "config_hash": "60abb5324d081fb8a1d39b5189ea3711544acb357abb8573f9980e5153d43287",
+  "elapsed_ms": 1515.6499999999999,
+  "detail": {
+    "vault_puts": 200,
+    "compressed_bytes": 3800
+  }
+}
